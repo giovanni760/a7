@@ -1,0 +1,10 @@
+# titulo: PRUEBA 3: tamano, programas 3-6 (DATOS DE EJEMPLO)
+# CAMBIAR: datos de ejemplo. Pon tus programas 3 a 6 y el estimado de tu programa 7.
+# Al cambiarlos, quita "(DATOS DE EJEMPLO)" del titulo.
+xk=95
+
+# x|y
+100|115
+200|220
+300|285
+400|365
