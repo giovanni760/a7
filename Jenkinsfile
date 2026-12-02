@@ -24,14 +24,13 @@ pipeline {
             steps {
                 sh 'mvn -B -ntp compile exec:java -Dexec.mainClass=psp.programa7.Main -Dexec.args="datos/prueba1.txt datos/prueba2.txt datos/prueba3.txt datos/prueba4.txt"'
             }
-        }
-    }
-
-    post {
-        always {
-            archiveArtifacts artifacts: 'target/site/jacoco/**, target/*.jar',
-                    allowEmptyArchive: true,
-                    fingerprint: true
+            post {
+                always {
+                    archiveArtifacts artifacts: 'target/site/jacoco/**, target/*.jar',
+                            allowEmptyArchive: true,
+                            fingerprint: true
+                }
+            }
         }
     }
 }
