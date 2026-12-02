@@ -1,8 +1,0 @@
-# titulo: PRUEBA 3: tamano, programas 3-6
-xk=95
-
-# x|y
-100|115
-200|220
-300|285
-400|365

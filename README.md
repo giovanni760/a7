@@ -4,12 +4,13 @@ Correlacion, significancia, regresion lineal e intervalo de prediccion al 70%.
 Requiere Java 21 y Maven (igual que el proyecto de referencia).
 
 ## Antes de entregar
-Edita `datos/prueba3.txt` y `datos/prueba4.txt` con tus programas 3 a 6 y el
-estimado de tu programa 7. Los numeros que traen son de ejemplo.
+Los datos de las pruebas estan en `src/main/java/psp/programa7/TestCase.java`
+(TEST3 y TEST4 todavia traen numeros de ejemplo).
 
 ## Correr en tu computadora
     mvn verify
-    mvn compile exec:java -Dexec.mainClass=psp.programa7.Main -Dexec.args="datos/prueba1.txt datos/prueba2.txt datos/prueba3.txt datos/prueba4.txt"
+    mvn compile exec:java                      # corre test1, test2, test3 y test4
+    mvn compile exec:java -Dexec.args=test1    # corre solo una prueba
 
 ## Jenkins
 1. Sube el contenido de esta carpeta a un repositorio Git (el Jenkinsfile en la raiz).

@@ -1,7 +1,7 @@
 package psp.programa7;
 
-import java.io.IOException;
-import java.nio.file.Path;
+import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -13,13 +13,18 @@ public final class Main {
     private Main() {
     }
 
-    public static void main(String[] args) throws IOException {
-        if (args.length == 0) {
-            throw new IllegalArgumentException("Uso: Main <prueba.txt> [mas archivos]");
-        }
+    /** Sin argumentos corre test1..test4; si no, solo las indicadas (ej. "test1 test3"). */
+    public static void main(String[] args) {
+        Collection<TestCase> tests = args.length == 0
+                ? TestCase.ALL.values()
+                : List.of(args).stream().map(TestCase::byName).toList();
+        runAll(tests);
+    }
+
+    static void runAll(Collection<TestCase> tests) {
         int failures = 0;
-        for (String arg : args) {
-            failures += run(TestCase.read(Path.of(arg)));
+        for (TestCase test : tests) {
+            failures += run(test);
         }
         System.out.println(LINE);
         if (failures > 0) {

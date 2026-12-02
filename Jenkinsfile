@@ -1,12 +1,6 @@
 pipeline {
     agent any
 
-    parameters {
-        choice(name: 'PRUEBA',
-               choices: ['todas', 'prueba1', 'prueba2', 'prueba3', 'prueba4'],
-               description: 'Prueba a ejecutar en la etapa Deliver')
-    }
-
     stages {
         stage('Build') {
             steps {
@@ -28,12 +22,7 @@ pipeline {
 
         stage('Deliver') {
             steps {
-                script {
-                    def archivos = params.PRUEBA == 'todas'
-                            ? 'datos/prueba1.txt datos/prueba2.txt datos/prueba3.txt datos/prueba4.txt'
-                            : "datos/${params.PRUEBA}.txt"
-                    sh "mvn -B -ntp compile exec:java -Dexec.mainClass=psp.programa7.Main -Dexec.args=\"${archivos}\""
-                }
+                sh 'mvn -B -ntp compile exec:java'
             }
             post {
                 always {

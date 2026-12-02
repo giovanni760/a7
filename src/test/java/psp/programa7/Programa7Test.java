@@ -4,21 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class Programa7Test {
 
     @ParameterizedTest
-    @ValueSource(strings = {"datos/prueba1.txt", "datos/prueba2.txt"})
-    void coincideConLaTabla2(String file) throws IOException {
-        TestCase test = TestCase.read(Path.of(file));
+    @ValueSource(strings = {"test1", "test2"})
+    void coincideConLaTabla2(String caso) {
+        TestCase test = TestCase.byName(caso);
         Map<String, Double> results = Regression.analyze(test.x(), test.y(), test.xk());
 
         assertEquals(9, test.expected().size());
@@ -28,8 +25,8 @@ class Programa7Test {
 
     @Test
     void ejecutaLasCuatroPruebas() {
-        assertDoesNotThrow(() -> Main.main(new String[] {
-            "datos/prueba1.txt", "datos/prueba2.txt", "datos/prueba3.txt", "datos/prueba4.txt"}));
+        assertDoesNotThrow(() -> Main.main(new String[0]));
+        assertDoesNotThrow(() -> Main.main(new String[] {"TEST3", "test4"}));
     }
 
     @Test
@@ -62,18 +59,13 @@ class Programa7Test {
         assertThrows(IllegalArgumentException.class, () -> new TDistribution(0));
         assertThrows(IllegalArgumentException.class, () -> new TDistribution(3).inverse(-0.1));
         assertThrows(IllegalArgumentException.class, () -> new TDistribution(3).inverse(0.5));
-        assertThrows(IllegalArgumentException.class, () -> Main.main(new String[0]));
+        assertThrows(IllegalArgumentException.class, () -> Main.main(new String[] {"test9"}));
     }
 
     @Test
-    void fallaSiUnValorNoCoincide(@TempDir Path dir) throws IOException {
-        Path file = Files.writeString(dir.resolve("mal.txt"), "xk=4\n1|3\n2|5\n3|8\nyk=999\n");
-        assertThrows(IllegalStateException.class, () -> Main.main(new String[] {file.toString()}));
-    }
-
-    @Test
-    void exigeElEstimado(@TempDir Path dir) throws IOException {
-        Path file = Files.writeString(dir.resolve("sin-xk.txt"), "1|3\n2|5\n3|8\n");
-        assertThrows(IllegalArgumentException.class, () -> TestCase.read(file));
+    void fallaSiUnValorNoCoincide() {
+        TestCase mal = new TestCase("mal", new double[] {1, 2, 3}, new double[] {3, 5, 8}, 4,
+                Map.of("yk", 999.0));
+        assertThrows(IllegalStateException.class, () -> Main.runAll(List.of(mal)));
     }
 }
