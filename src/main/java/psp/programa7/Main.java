@@ -33,21 +33,19 @@ public final class Main {
         System.out.println(LINE);
         System.out.println(test.title());
         System.out.println("n = " + test.x().length + ", xk = " + test.xk());
-        System.out.printf("%-10s %18s %18s  %s%n", "Parametro", "Esperado", "Obtenido", "Estado");
+        System.out.printf("%-10s %18s %18s%n", "Parametro", "Esperado", "Obtenido");
 
         int failures = 0;
         for (Map.Entry<String, Double> result : results.entrySet()) {
             Double expected = test.expected().get(result.getKey());
             String shown = "n/a";
-            String status = "-";
             if (expected != null) {
                 boolean ok = matches(expected, result.getValue());
                 shown = format(expected);
-                status = ok ? "OK" : "FALLO";
                 failures += ok ? 0 : 1;
             }
-            System.out.printf("%-10s %18s %18s  %s%n",
-                    result.getKey(), shown, format(result.getValue()), status);
+            System.out.printf("%-10s %18s %18s%n",
+                    result.getKey(), shown, format(result.getValue()));
         }
         return failures;
     }
